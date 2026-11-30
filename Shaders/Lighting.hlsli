@@ -6,7 +6,8 @@
 
 #define MAX_LIGHTS 8
 
-struct Material{
+struct Material
+{
     float4 baseColor;
     float3 specularColor;
     float shininess;
@@ -14,6 +15,9 @@ struct Material{
     float normalStrength;
     float2 tiling;
     float2 offset;
+    float interpolation;
+    float refractiveIndex;
+    float2 padding;
 };
 struct Light{
     float3 position;
