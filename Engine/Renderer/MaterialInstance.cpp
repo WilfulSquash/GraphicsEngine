@@ -122,6 +122,10 @@ namespace nu
 		ImGui::SliderFloat("Shininess", &m_data.shininess, 2, 256);
 		ImGui::ColorEdit3("Emissive Color", glm::value_ptr(m_data.emissiveColor));
 		ImGui::SliderFloat("Normal Strength", &m_data.normalStrength, 0, 10);
+
+		ImGui::SliderFloat("Interpolation",&m_data.interpolation,0.0f,1.0f);
+		ImGui::SliderFloat("RI",&m_data.refractiveIndex,1.0f,2.5f);
+
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 0.1f);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 0.1f);
 

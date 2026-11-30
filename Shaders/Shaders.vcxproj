@@ -87,6 +87,10 @@
   <ItemGroup>
     <FxCompile Include="color.frag.hlsl" />
     <FxCompile Include="cubemap.frag.hlsl" />
+    <FxCompile Include="reflection.vert.hlsl" />
+    <FxCompile Include="reflect_refract.frag.hlsl" />
+    <FxCompile Include="reflect_refract.vert.hlsl" />
+    <FxCompile Include="refraction.vert.hlsl" />
     <FxCompile Include="skybox.vert.hlsl" />
     <FxCompile Include="gouraud.frag.hlsl" />
     <FxCompile Include="gouraud.vert.hlsl" />

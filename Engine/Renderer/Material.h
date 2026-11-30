@@ -17,6 +17,9 @@ namespace nu
 		float normalStrength{ 1.0f };
 		glm::vec2 tiling{ 1.0f };
 		glm::vec2 offset{ 0.0f };
+		float interpolation = 0.5f;
+		float refractiveIndex = 1.5f;
+		glm::vec2 padding{ 0.0f };
 	};
 
 	class Material : public Resource
