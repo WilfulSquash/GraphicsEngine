@@ -95,23 +95,43 @@ namespace nu
 		SDL_EndGPURenderPass(renderPass);
 	}
 
-	void Editor::UpdateHierarchy(Scene& scene){
+
+	void Editor::UpdateHierarchy(Scene& scene)
+	{
 		ImGui::Begin("Hierarchy");
 
 		scene.UpdateGui();
 
 		ImGui::Separator();
 
-		for(auto& actor : scene.GetActors()){
+		for (auto& actor : scene.GetActors())
+		{
 			ImGui::PushID(actor.get());
 
-			if(ImGui::Selectable(actor->GetName().c_str(), m_selected == actor.get())){
+			// Activation checkbox
+			bool active = actor->IsActive();
+
+			if (ImGui::Checkbox("##Active", &active))
+			{
+				actor->SetActive(active);
+			}
+
+			ImGui::SameLine();
+
+			// Actor selection
+			if (ImGui::Selectable(
+				actor->GetName().c_str(),
+				m_selected == actor.get()))
+			{
 				m_selected = actor.get();
 			}
+
 			ImGui::PopID();
 		}
+
 		ImGui::End();
 	}
+
 
 	void Editor::UpdateInspector(){
 		ImGui::Begin("Inspector");

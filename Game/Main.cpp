@@ -63,6 +63,7 @@ int main(){
         Engine::Instance().GetEditor().Update(scene);
 
         // RENDER
+
 #ifndef RTT
         if (renderer.BeginFrame()) {
             renderer.BeginRenderPass();
@@ -75,19 +76,30 @@ int main(){
             renderer.EndFrame();
         }
 #else
+        // RENDER
         if (renderer.BeginFrame()) {
-			//render to texture
+
+            // FIRST PASS: RENDER TO TEXTURE
+
 
             renderer.BeginRenderPass(*colorTexture, *depthTexture);
+
             scene.Draw(renderer);
+
             renderer.EndRenderPass();
 
-            //render to screen
+
+            // SECOND PASS: RENDER TO SCREEN
+
+
             renderer.BeginRenderPass();
+
             scene.Draw(renderer);
+
             renderer.EndRenderPass();
 
             Engine::Instance().GetEditor().Draw(renderer);
+
             renderer.EndFrame();
         }
 #endif
