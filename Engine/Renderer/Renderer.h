@@ -18,6 +18,8 @@ namespace nu
 		bool BeginFrame();
 		bool EndFrame();
 
+		void BeginRenderPass();
+		void BeginRenderPass(class Texture& colorTexture, class Texture& depthTexture);
 		void EndRenderPass();
 
 		void SetColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a = 255) const;

@@ -1,0 +1,7 @@
+{
+	"type": "material_instance",
+	"material": "materials/phong.material.json",
+	"textures": {
+		"base_map": "render_texture"
+	}
+}

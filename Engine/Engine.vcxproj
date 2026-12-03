@@ -348,6 +348,7 @@
     <None Include="..\Build\Assets\materials\reflect_refract.material.json" />
     <None Include="..\Build\Assets\materials\refraction.instance.json" />
     <None Include="..\Build\Assets\materials\refraction.material.json" />
+    <None Include="..\Build\Assets\materials\rtt.instance.json" />
     <None Include="..\Build\Assets\materials\skybox.instance.json" />
     <None Include="..\Build\Assets\materials\skybox.material.json" />
     <None Include="..\Build\Assets\materials\sphere.instance.json" />
