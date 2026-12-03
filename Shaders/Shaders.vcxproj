@@ -87,6 +87,8 @@
   <ItemGroup>
     <FxCompile Include="color.frag.hlsl" />
     <FxCompile Include="cubemap.frag.hlsl" />
+    <FxCompile Include="fullscreen.vert.hlsl" />
+    <FxCompile Include="postprocess.frag.hlsl" />
     <FxCompile Include="reflection.vert.hlsl" />
     <FxCompile Include="reflect_refract.frag.hlsl" />
     <FxCompile Include="reflect_refract.vert.hlsl" />

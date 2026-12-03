@@ -20,6 +20,7 @@ namespace nu
 		float interpolation = 0.5f;
 		float refractiveIndex = 1.5f;
 		glm::vec2 padding{ 0.0f };
+		glm::vec4 params{ 0.0f };
 	};
 
 	class Material : public Resource

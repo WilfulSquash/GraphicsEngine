@@ -457,5 +457,11 @@
     <None Include="..\Build\Assets\materials\rtt.instance.json">
       <Filter>Assets\materials</Filter>
     </None>
+    <None Include="..\Build\Assets\materials\postprocess.instance.json">
+      <Filter>Assets\materials</Filter>
+    </None>
+    <None Include="..\Build\Assets\materials\postprocess.material.json">
+      <Filter>Assets\materials</Filter>
+    </None>
   </ItemGroup>
 </Project>

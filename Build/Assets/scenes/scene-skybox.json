@@ -163,14 +163,14 @@
       "name": "Cube",
       "type": "Actor",
       "tag": "Cube",
-      "active": true,
+      "active": false,
       "transform": {
         "position": [ 0, 0, 3 ]
       },
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/cube.obj",
+          "model": "models/quad.obj",
           "materials": [ "materials/rtt.instance.json" ]
         }
       ]
@@ -183,6 +183,22 @@
           "type": "ModelComponent",
           "model": "models/cube.obj",
           "materials": [ "materials/skybox.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "PostProcess",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ 1, 0, 0 ],
+        "scale": [ 0.2, 0.2, 0.2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/quad.obj",
+          "materials": [ "materials/postprocess.instance.json" ]
         }
       ]
     }

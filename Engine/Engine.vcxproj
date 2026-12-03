@@ -342,6 +342,8 @@
     <None Include="..\Build\Assets\materials\phong-normal.material.json" />
     <None Include="..\Build\Assets\materials\phong.material.json" />
     <None Include="..\Build\Assets\materials\plane.instance.json" />
+    <None Include="..\Build\Assets\materials\postprocess.instance.json" />
+    <None Include="..\Build\Assets\materials\postprocess.material.json" />
     <None Include="..\Build\Assets\materials\reflection.instance.json" />
     <None Include="..\Build\Assets\materials\reflection.material.json" />
     <None Include="..\Build\Assets\materials\reflect_refract.instance.json" />

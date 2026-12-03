@@ -18,6 +18,7 @@ struct Material
     float interpolation;
     float refractiveIndex;
     float2 padding;
+    float4 params;
 };
 struct Light{
     float3 position;
