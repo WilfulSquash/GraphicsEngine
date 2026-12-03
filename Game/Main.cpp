@@ -77,6 +77,7 @@ int main(){
         }
 
 #else
+        // RENDER
         if (renderer.BeginFrame()) {
 
             // Get cameras and cube
