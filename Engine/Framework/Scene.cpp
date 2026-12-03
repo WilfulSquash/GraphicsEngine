@@ -41,7 +41,7 @@ namespace nu
 		auto cameras = GetActorsByTag("Camera");
 		for(auto camera : cameras) {
 
-			if(camera->IsActive()) continue;
+			if (!camera->IsActive()) continue;
 			auto cameraComponent = camera->GetComponent<CameraComponent>();
 			if (cameraComponent) {
 				frameUniform.cameraPosition = camera->GetTransform().position;

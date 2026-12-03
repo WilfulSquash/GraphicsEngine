@@ -63,6 +63,7 @@ int main(){
         Engine::Instance().GetEditor().Update(scene);
 
         // RENDER
+
 #ifndef RTT
         if (renderer.BeginFrame()) {
             renderer.BeginRenderPass();
@@ -74,20 +75,54 @@ int main(){
 
             renderer.EndFrame();
         }
+
 #else
         if (renderer.BeginFrame()) {
-			//render to texture
+
+            // Get cameras and cube
+            auto cameraA = scene.GetActorByName("CameraA");
+            auto cameraB = scene.GetActorByName("CameraB");
+            auto cube = scene.GetActorByName("Cube");
+
+            // Save original activation states
+            bool cameraAActive = cameraA->IsActive();
+            bool cameraBActive = cameraB->IsActive();
+            bool cubeActive = cube->IsActive();
+
+            // FIRST PASS: RENDER TO TEXTURE
+
+            // Temporarily switch to Camera B
+            cameraA->SetActive(false);
+            cameraB->SetActive(true);
+
+            // Hide cube while rendering its texture
+            cube->SetActive(false);
 
             renderer.BeginRenderPass(*colorTexture, *depthTexture);
+
             scene.Draw(renderer);
+
             renderer.EndRenderPass();
 
-            //render to screen
+
+            // SECOND PASS: RENDER TO SCREEN
+
+            // Restore original camera states
+            cameraA->SetActive(cameraAActive);
+            cameraB->SetActive(cameraBActive);
+
+            // Restore cube
+            cube->SetActive(cubeActive);
+
             renderer.BeginRenderPass();
+
             scene.Draw(renderer);
+
             renderer.EndRenderPass();
 
+            // Draw editor
             Engine::Instance().GetEditor().Draw(renderer);
+
             renderer.EndFrame();
         }
 #endif

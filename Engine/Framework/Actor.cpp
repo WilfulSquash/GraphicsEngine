@@ -59,13 +59,15 @@ namespace nu
 
     void Actor::Draw(const Renderer& renderer) const
     {
+        if (!IsActive()) return;
+
         for (auto& component : m_components)
         {
-            // check if component is a renderer component
-            auto rendererComponent = dynamic_cast<RendererComponent*>(component.get());
+            auto rendererComponent =
+                dynamic_cast<RendererComponent*>(component.get());
+
             if (rendererComponent)
             {
-                // draw renderer component
                 if (rendererComponent->IsActive())
                     rendererComponent->Draw(renderer);
             }
