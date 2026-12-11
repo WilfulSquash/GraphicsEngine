@@ -1,8 +1,9 @@
 {
-	"type": "material_instance",
-	"material": "materials/postprocess.material.json",
-	"params": [ 1.33, 1.0, 0.0, 0.0 ],
-	"textures": {
-		"base_map": "render_texture"
-	}
+  "type": "material_instance",
+  "material": "materials/postprocess.material.json",
+  "params": [ 1.33, 1.0, 0.0, 0.0 ],
+  "iparams": [ 56, 0, 0, 0 ],
+  "textures": {
+    "base_map": "render_texture"
+  }
 }

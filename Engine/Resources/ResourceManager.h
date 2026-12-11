@@ -115,5 +115,3 @@ namespace nu
 
 	inline ResourceManager& Resources() { return ResourceManager::Instance(); }
 }
-
-

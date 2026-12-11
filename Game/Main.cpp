@@ -3,8 +3,8 @@
 #include "Framework/Scene.h"
 #include "Resources/ResourceManager.h"
 
-//#define RTT
-#define POSTPROCESS
+#define RTT
+//#define POSTPROCESS
 
 using namespace nu;
 
@@ -37,8 +37,7 @@ int main(){
     );
 
     Scene scene;
-	scene.Load("scenes/scene-skybox.json");
-
+	scene.Load("scenes/scene_courtyard.json");
 
     // MAIN LOOP
     bool quit = false;
@@ -119,30 +118,22 @@ int main(){
 #elif defined(POSTPROCESS)
 
         if (renderer.BeginFrame()) {
+                auto postProcess = scene.GetActorByName("PostProcess");
 
-            auto postProcess = scene.GetActorByName("PostProcess");
+                renderer.BeginRenderPass(*colorTexture, *depthTexture);
+                scene.Draw(renderer);
+                renderer.EndRenderPass();
 
-            // FIRST PASS: Render the normal scene to the texture.
-            // PostProcess remains inactive during this pass.
-            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+                renderer.BeginRenderPass();
 
-            scene.Draw(renderer);
+                if (postProcess && postProcess->IsActive()) {
+                    postProcess->Draw(renderer);
+                }
 
-            renderer.EndRenderPass();
+                renderer.EndRenderPass();
 
-            // SECOND PASS: Render the postprocessed texture to the screen.
-            renderer.BeginRenderPass();
-
-            postProcess->SetActive(true);
-            postProcess->Draw(renderer);
-            postProcess->SetActive(false);
-
-            renderer.EndRenderPass();
-
-            // Draw editor
-            Engine::Instance().GetEditor().Draw(renderer);
-
-            renderer.EndFrame();
+                Engine::Instance().GetEditor().Draw(renderer);
+                renderer.EndFrame();
         }
 
         

@@ -463,5 +463,11 @@
     <None Include="..\Build\Assets\materials\postprocess.material.json">
       <Filter>Assets\materials</Filter>
     </None>
+    <None Include="..\Build\Assets\scenes\scene_courtyard.json">
+      <Filter>Assets\scenes</Filter>
+    </None>
+    <None Include="..\Build\Assets\materials\courtyard-ground.instance.json">
+      <Filter>Assets\materials</Filter>
+    </None>
   </ItemGroup>
 </Project>

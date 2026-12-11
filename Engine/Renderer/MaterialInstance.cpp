@@ -53,9 +53,26 @@ namespace nu
 		JSON_READ_NAME(document, "specular_color", m_data.specularColor);
 		JSON_READ_NAME(document, "shininess", m_data.shininess);
 		JSON_READ_NAME(document, "emissive_color", m_data.emissiveColor);
+		JSON_READ_NAME(document, "normal_strength", m_data.normalStrength);
 		JSON_READ_NAME(document, "tiling", m_data.tiling);
 		JSON_READ_NAME(document, "offset", m_data.offset);
+		JSON_READ_NAME(document, "interpolation", m_data.interpolation);
+		JSON_READ_NAME(document, "refractive_index", m_data.refractiveIndex);
 		JSON_READ_NAME(document, "params", m_data.params);
+		JSON_READ_NAME(document, "interpolation", m_data.interpolation);
+		JSON_READ_NAME(document, "refractive_index", m_data.refractiveIndex);
+		if (JSON_HAS_NAME(document, "iparams"))
+		{
+			const auto& values = JSON_GET_NAME(document, "iparams").GetArray();
+
+			if (values.Size() >= 4)
+			{
+				m_data.iparams.x = values[0].GetUint();
+				m_data.iparams.y = values[1].GetUint();
+				m_data.iparams.z = values[2].GetUint();
+				m_data.iparams.w = values[3].GetUint();
+			}
+		}
 
 		// textures by slot name: "textures": { "base_map": "textures/brick.png" }
 		if (JSON_HAS_NAME(document, "textures"))
@@ -118,6 +135,24 @@ namespace nu
 	}
 	void MaterialInstance::UpdateGui()
 	{
+		if (m_material->GetMaterialType() == MaterialType::Lit) {
+
+		}
+		else if (m_material->GetMaterialType() == MaterialType::PostProcess) {
+			ImGui::DragFloat("Param 1", &m_data.params[1], 0.1f);
+
+			ImGui::CheckboxFlags("Grayscale", &m_data.iparams[0], (uint32_t)POSTPROCESS::GRAYSCALE);
+			ImGui::CheckboxFlags("Invert", &m_data.iparams[0], (uint32_t)POSTPROCESS::INVERT);
+			ImGui::CheckboxFlags("Tint", &m_data.iparams[0], (uint32_t)POSTPROCESS::TINT);
+			ImGui::CheckboxFlags("Grain", &m_data.iparams[0], (uint32_t)POSTPROCESS::GRAIN);
+			ImGui::CheckboxFlags("Scanline", &m_data.iparams[0], (uint32_t)POSTPROCESS::SCANLINE);
+			ImGui::CheckboxFlags("Vignette", &m_data.iparams[0], (uint32_t)POSTPROCESS::VIGNETTE);
+			ImGui::CheckboxFlags("Posterize", &m_data.iparams[0], (uint32_t)POSTPROCESS::POSTERIZE);
+			ImGui::CheckboxFlags("Pixelate", &m_data.iparams[0], (uint32_t)POSTPROCESS::PIXELATE);
+			ImGui::CheckboxFlags("Wave", &m_data.iparams[0], (uint32_t)POSTPROCESS::WAVE);
+			ImGui::CheckboxFlags("Enable Saturation", &m_data.iparams[0], (uint32_t)POSTPROCESS::SATURATION);
+		}
+
 		ImGui::ColorEdit4("Base Color", glm::value_ptr(m_data.baseColor));
 		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
 		ImGui::SliderFloat("Shininess", &m_data.shininess, 2, 256);
@@ -129,9 +164,7 @@ namespace nu
 
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 0.1f);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 0.1f);
-		ImGui::SliderFloat("IOR",&m_data.params[0], 1, 3);
-
-		ImGui::DragFloat("Param 1", &m_data.params[1], 0.1f);
+		ImGui::SliderFloat("Saturation Amount", &m_data.params[0], 0.0f, 2.0f);
 
 		ImGui::TextColored({ 1, 0, 0, 1 }, "Textures");
 		ImGui::Separator();

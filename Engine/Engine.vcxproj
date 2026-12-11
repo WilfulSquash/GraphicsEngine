@@ -333,6 +333,7 @@
     <Image Include="..\Build\Assets\textures\squirrel_normal.png" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\Build\Assets\materials\courtyard-ground.instance.json" />
     <None Include="..\Build\Assets\materials\dragon.instance.json" />
     <None Include="..\Build\Assets\materials\ground.instance.json" />
     <None Include="..\Build\Assets\materials\lava.instance.json" />
@@ -357,6 +358,7 @@
     <None Include="..\Build\Assets\scenes\scene-helmet.json" />
     <None Include="..\Build\Assets\scenes\scene-skybox.json" />
     <None Include="..\Build\Assets\scenes\scene.json" />
+    <None Include="..\Build\Assets\scenes\scene_courtyard.json" />
     <None Include="..\Build\Assets\textures\skybox\skybox.cubemap.json" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

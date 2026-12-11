@@ -6,6 +6,11 @@ namespace nu{
 	public:
 		CLASS_PROTOTYPE(CameraComponent)
 
+		enum class ProjectionType{
+			PERSPECTIVE,
+			ORTHOGRAPHIC
+		};
+
 		void Start() override;
 		void Update(float dt) override;
 		void Draw(const Renderer& renderer) override;
@@ -25,5 +30,9 @@ namespace nu{
 		float m_nearPlane{ 0.001f };
 		float m_farPlane{ 300.0f };
 		float m_aspectRatio{ 0.0f };
+
+		float m_size{ 5.0f };
+
+		ProjectionType m_projectionType{ ProjectionType::PERSPECTIVE };
 	};
 }

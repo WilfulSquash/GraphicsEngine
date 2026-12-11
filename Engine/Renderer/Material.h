@@ -6,6 +6,30 @@
 
 namespace nu
 {
+	enum class POSTPROCESS
+	{
+		GRAYSCALE = (1 << 0),
+		INVERT = (1 << 1),
+		TINT = (1 << 2),
+		GRAIN = (1 << 3),
+		SCANLINE = (1 << 4),
+		VIGNETTE = (1 << 5),
+		POSTERIZE = (1 << 6),
+		PIXELATE = (1 << 7),
+		WAVE = (1 << 8),
+		SATURATION = (1 << 9)
+	};
+
+	enum class MaterialType
+	{
+		Lit,
+		Unlit,
+		PostProcess,
+		Skybox,
+		Reflection,
+		Refraction
+	};
+
 	class Texture;
 
 	struct MaterialData
@@ -21,6 +45,7 @@ namespace nu
 		float refractiveIndex = 1.5f;
 		glm::vec2 padding{ 0.0f };
 		glm::vec4 params{ 0.0f };
+		glm::uvec4 iparams{ 0, 0, 0, 0 };
 	};
 
 	class Material : public Resource
@@ -38,6 +63,8 @@ namespace nu
 		const res_t<Texture>& GetDefaultTexture(size_t slot) const { return m_defaultTextures.at(slot); }
 		const std::vector<res_t<Texture>>& GetDefaultTexture() const { return m_defaultTextures; }
 
+		MaterialType GetMaterialType() const { return m_materialType; }
+
 		void UpdateGui() override;
 
 	private:
@@ -48,5 +75,7 @@ namespace nu
 		MaterialData m_defaults;
 		std::vector<std::string> m_textureSlots;
 		std::vector<res_t<Texture>> m_defaultTextures;
+
+		MaterialType m_materialType = MaterialType::Lit;
 	};
 }

@@ -1,0 +1,9 @@
+{
+  "type": "material_instance",
+  "material": "materials/reflect_refract.material.json",
+  "interpolation": 0.0,
+  "refractive_index": 1.5,
+  "textures": {
+    "cube_map": "textures/skybox/skybox.cubemap.json"
+  }
+}

@@ -27,12 +27,37 @@ namespace nu
 			return false;
 		}
 
+		std::string material_type;
+		JSON_READ(document,material_type);
+		if(material_type == "lit") m_materialType = MaterialType::Lit;
+		else if(material_type == "unlit") m_materialType = MaterialType::Unlit;
+		else if(material_type == "postprocess") m_materialType = MaterialType::PostProcess;
+		else if(material_type == "skybox") m_materialType = MaterialType::Skybox;
+		else if(material_type == "reflection") m_materialType = MaterialType::Reflection;
+		else if (material_type == "refraction") m_materialType = MaterialType::Refraction;
+
 		JSON_READ_NAME(document, "base_color", m_defaults.baseColor);
 		JSON_READ_NAME(document, "specular_color", m_defaults.specularColor);
 		JSON_READ_NAME(document, "shininess", m_defaults.shininess);
 		JSON_READ_NAME(document, "emissive_color", m_defaults.emissiveColor);
+		JSON_READ_NAME(document, "normal_strength", m_defaults.normalStrength);
 		JSON_READ_NAME(document, "tiling", m_defaults.tiling);
 		JSON_READ_NAME(document, "offset", m_defaults.offset);
+		JSON_READ_NAME(document, "interpolation", m_defaults.interpolation);
+		JSON_READ_NAME(document, "refractive_index", m_defaults.refractiveIndex);
+		JSON_READ_NAME(document, "params", m_defaults.params);
+		if (JSON_HAS_NAME(document, "iparams"))
+		{
+			const auto& values = JSON_GET_NAME(document, "iparams").GetArray();
+
+			if (values.Size() >= 4)
+			{
+				m_defaults.iparams.x = values[0].GetUint();
+				m_defaults.iparams.y = values[1].GetUint();
+				m_defaults.iparams.z = values[2].GetUint();
+				m_defaults.iparams.w = values[3].GetUint();
+			}
+		}
 
 
 		// texture slots in sampler order, slot 0 = register(t0, space2)

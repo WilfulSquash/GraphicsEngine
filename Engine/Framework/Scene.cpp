@@ -37,6 +37,7 @@ namespace nu
 	void Scene::Draw(const Renderer& renderer)
 	{
 		FrameUniform frameUniform{};
+		frameUniform.time = Engine::Instance().GetTime().GetTime();
 
 		auto cameras = GetActorsByTag("Camera");
 		for(auto camera : cameras) {
